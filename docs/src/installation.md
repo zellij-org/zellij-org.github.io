@@ -118,4 +118,24 @@ Please keep in mind that they are not directly affiliated with zellij maintainer
 
 [![Packaging status](https://repology.org/badge/vertical-allrepos/zellij.svg)](https://repology.org/project/zellij/versions)
 
+The list above doesn't include [winget](https://learn.microsoft.com/windows/package-manager/winget/), which has its own package:
+
+<a href="https://github.com/microsoft/winget-pkgs/tree/master/manifests/z/Zellij/Zellij"><img id="winget-badge" src="https://img.shields.io/winget/v/Zellij.Zellij?color=blue" alt="winget package"></a>
+
+<script>
+  // green when winget has the latest release, red when it's behind
+  Promise.all(
+    ['winget/v/Zellij.Zellij', 'github/v/release/zellij-org/zellij'].map(badge =>
+      fetch(`https://img.shields.io/${badge}.json`).then(response => response.json())
+    )
+  ).then(([winget, release]) => {
+    // shields.io reports errors as values too, eg. "package not found"
+    const isVersion = value => /^v?\d+(\.\d+)*$/.test(value);
+    if (!isVersion(winget.value) || !isVersion(release.value)) return;
+    const color = winget.value === release.value ? 'brightgreen' : 'red';
+    document.getElementById('winget-badge').src =
+      `https://img.shields.io/winget/v/Zellij.Zellij?color=${color}`;
+  }).catch(() => {});
+</script>
+
 More information about third party installation can be found [here](https://github.com/zellij-org/zellij/blob/main/docs/THIRD_PARTY_INSTALL.md).
