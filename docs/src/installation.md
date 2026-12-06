@@ -99,6 +99,12 @@ Two downloads are available for Windows on the [release page](https://github.com
 
 The setup screen can copy Zellij from the zip to a permanent folder and put it on the `PATH`, see [Desktop Setup](./desktop-setup.md#windows).
 
+The installer is also available with [winget](https://learn.microsoft.com/windows/package-manager/winget/), through a community-maintained package (see [Third party repositories](#third-party-repositories)):
+
+```
+winget install --id Zellij.Zellij
+```
+
 -------------------------------
 
 ## Compiling Zellij From Source
