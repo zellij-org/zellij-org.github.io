@@ -226,6 +226,9 @@
 <li><strong>The zip</strong> (<code>zellij-x86_64-pc-windows-msvc.zip</code>) holds <code>zellij.exe</code> and <code>zellij-terminal.exe</code>. Extract it, then run <code>zellij.exe</code> from a terminal (e.g., PowerShell or Windows Terminal), or double-click <code>zellij-terminal.exe</code> to open Zellij in its own <a href="./zellij-terminal.html">window</a>. Keep both files in the same folder.</li>
 </ul>
 <p>The setup screen can copy Zellij from the zip to a permanent folder and put it on the <code>PATH</code>, see <a href="./desktop-setup.html#windows">Desktop Setup</a>.</p>
+<p>The installer is also available with <a href="https://learn.microsoft.com/windows/package-manager/winget/">winget</a>, through a community-maintained package (see <a href="installation.html#third-party-repositories">Third party repositories</a>):</p>
+<pre><code>winget install --id Zellij.Zellij
+</code></pre>
 <hr />
 <h2 id="compiling-zellij-from-source"><a class="header" href="#compiling-zellij-from-source">Compiling Zellij From Source</a></h2>
 <p>Instructions on how to compile Zellij from source can be found <a href="https://github.com/zellij-org/zellij/blob/main/CONTRIBUTING.md">here</a>.</p>
@@ -233,6 +236,23 @@
 <p>Zellij is packaged in some third part repositories.
 Please keep in mind that they are not directly affiliated with zellij maintainers:</p>
 <p><a href="https://repology.org/project/zellij/versions"><img src="https://repology.org/badge/vertical-allrepos/zellij.svg" alt="Packaging status" /></a></p>
+<p>The list above doesn't include <a href="https://learn.microsoft.com/windows/package-manager/winget/">winget</a>, which has its own package:</p>
+<p><a href="https://github.com/microsoft/winget-pkgs/tree/master/manifests/z/Zellij/Zellij"><img id="winget-badge" src="https://img.shields.io/winget/v/Zellij.Zellij?color=blue" alt="winget package"></a></p>
+<script>
+  // green when winget has the latest release, red when it's behind
+  Promise.all(
+    ['winget/v/Zellij.Zellij', 'github/v/release/zellij-org/zellij'].map(badge =>
+      fetch(`https://img.shields.io/${badge}.json`).then(response => response.json())
+    )
+  ).then(([winget, release]) => {
+    // shields.io reports errors as values too, eg. "package not found"
+    const isVersion = value => /^v?\d+(\.\d+)*$/.test(value);
+    if (!isVersion(winget.value) || !isVersion(release.value)) return;
+    const color = winget.value === release.value ? 'brightgreen' : 'red';
+    document.getElementById('winget-badge').src =
+      `https://img.shields.io/winget/v/Zellij.Zellij?color=${color}`;
+  }).catch(() => {});
+</script>
 <p>More information about third party installation can be found <a href="https://github.com/zellij-org/zellij/blob/main/docs/THIRD_PARTY_INSTALL.md">here</a>.</p>
 <div style="break-before: page; page-break-before: always;"></div><h1 id="integration"><a class="header" href="#integration">Integration</a></h1>
 <p>Zellij provides some environment variables, that make Integration
