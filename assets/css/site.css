@@ -556,6 +556,8 @@ a.seg:hover, button.seg:hover { filter: brightness(1.1); }
 .prose :is(h2, h3, h4) a:hover::after { content: "#"; margin-left: 0.4em; color: var(--muted); font-weight: 400; }
 .prose a { color: var(--sub); font-weight: 600; text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--sub) 45%, transparent); text-decoration-thickness: 1px; text-underline-offset: 3px; }
 .prose a:hover { text-decoration-color: currentColor; }
+.prose a.footnote-ref::before { content: "["; }
+.prose a.footnote-ref::after { content: "]"; }
 .prose ul, .prose ol { padding-left: 1.35rem; }
 .prose li + li, .prose li > :is(ul, ol) { margin-top: 0.45rem; }
 .prose li::marker { color: var(--accent); }
