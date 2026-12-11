@@ -1,7 +1,17 @@
 #!/usr/bin/env bash
 
-dir="/tmp/zellij/bootstrap-gnu"
-mkdir -p "$dir"
+# Keep the cached binary in a directory that only the current user can write to.
+# With a shared path such as /tmp/zellij, another local user could plant a
+# binary there, and this script would then run it.
+dir="${TMPDIR:-/tmp}"
+dir="${dir%/}/zellij-launch-$(id -u)"
+mkdir -m 700 "$dir" 2>/dev/null
+if [[ ! -d "$dir" || -L "$dir" || ! -O "$dir" ]]
+then
+    echo "Refusing to use $dir: it is not a directory owned by you."
+    exit 1
+fi
+chmod 700 "$dir"
 
 if [[ -x "$dir/zellij" ]]
 then
@@ -39,9 +49,23 @@ case $(uname -s) in
     ;;
 esac
 
-url="https://github.com/zellij-org/zellij/releases/latest/download/zellij-$arch-$sys.tar.gz"
-curl --location "$url" | tar -C "$dir" -xz
-if [[ $? -ne 0 ]]
+if command -v sha256sum >/dev/null
+then
+    sha256() { sha256sum "$1"; }
+elif command -v shasum >/dev/null
+then
+    sha256() { shasum -a 256 "$1"; }
+else
+    echo "Neither sha256sum nor shasum was found, cannot verify the download."
+    exit 2
+fi
+
+url="https://github.com/zellij-org/zellij/releases/latest/download/zellij-$arch-$sys"
+tmp=$(mktemp -d "$dir/download.XXXXXX") || exit 1
+trap 'rm -rf "$tmp"' EXIT
+
+if ! curl --fail --location "$url.tar.gz" | tar -C "$tmp" -xz \
+    || ! curl --fail --location --silent --show-error "$url.sha256sum" -o "$tmp/zellij.sha256sum"
 then
     echo
     echo "Extracting binary failed, cannot launch zellij :("
@@ -49,5 +73,16 @@ then
     echo "Maybe try again later? :)"
     exit 1
 fi
+
+# The .sha256sum asset holds the checksum of the zellij binary itself, not of the archive.
+expected=$(cut -d ' ' -f 1 "$tmp/zellij.sha256sum")
+actual=$(sha256 "$tmp/zellij" | cut -d ' ' -f 1)
+if [[ -z "$expected" || "$expected" != "$actual" ]]
+then
+    echo "The checksum of the downloaded zellij binary does not match the published one, refusing to run it."
+    exit 1
+fi
+
+mv "$tmp/zellij" "$dir/zellij"
 "$dir/zellij" "$@"
 exit
