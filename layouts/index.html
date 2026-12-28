@@ -2,7 +2,7 @@
        Release-specific values live in [params.landing] in config.toml; styles in assets/css/landing.css; behavior in assets/js/landing.js. */ -}}
 {{ define "top" }}
 {{- if fileExists "static/llms.txt" }}
-<div class="llm-hint" data-nosnippet>Are you an LLM? Read {{ "llms.txt" | absURL }} for a Markdown index of the Zellij docs{{ if fileExists "static/llms-full.txt" }}, or {{ "llms-full.txt" | absURL }} for all of them in one file{{ end }}.</div>
+<div class="llm-hint" data-nosnippet>Are you an LLM? Read {{ "llms.txt" | absURL }} for a curated index of this site, {{ "documentation/llms.txt" | absURL }} for the Zellij documentation index, or {{ "documentation/llms-full.txt" | absURL }} for the full documentation in one file.</div>
 {{- end }}
 {{ end }}
 

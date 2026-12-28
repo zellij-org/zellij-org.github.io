@@ -1,0 +1,65 @@
+# Zellij
+
+> Zellij is a terminal multiplexer and terminal workspace with built-in pane management, layouts, session persistence, plugins, multiplayer, and a web client. It runs on Linux, macOS, and Windows, inside any terminal emulator or in its own terminal window.
+
+This is a curated, site-level index for LLMs and agents. It highlights the best starting points from the documentation, the website, and the project. For the complete documentation set, see [Documentation](#documentation).
+
+## Start here
+
+- [Introduction](https://zellij.dev/documentation/introduction.md): What Zellij is, its design philosophy, and the core concepts behind sessions, panes, tabs, layouts, and plugins.
+- [Installation](https://zellij.dev/documentation/installation.md): Install Zellij on Linux, macOS, and Windows using the install script, package managers, or prebuilt binaries.
+- [Commands](https://zellij.dev/documentation/commands.md): Reference for the `zellij` command-line subcommands, flags, and session management options.
+- [CLI Recipes & Scripting](https://zellij.dev/documentation/cli-recipes.md): Practical recipes for automating Zellij with shell scripts, pipes, and programmatic commands.
+- [Configuration](https://zellij.dev/documentation/configuration.md): Configure Zellij through KDL configuration files, settings, themes, and environment integration.
+- [Options](https://zellij.dev/documentation/options.md): Reference for all configuration options available in Zellij's config file.
+- [Keybindings](https://zellij.dev/documentation/keybindings.md): Customize keybindings, modes, modifiers, and mouse bindings for your workflow.
+- [Keybinding Presets](https://zellij.dev/documentation/keybinding-presets.md): Built-in keybinding presets, including the default preset and alternatives for different terminal habits.
+- [Layouts](https://zellij.dev/documentation/layouts.md): Use KDL layout files to define reusable pane, tab, and workspace arrangements.
+- [Creating a Layout](https://zellij.dev/documentation/creating-a-layout.md): Step-by-step guide to writing layouts with panes, tabs, splits, floating panes, and plugins.
+- [Plugins](https://zellij.dev/documentation/plugins.md): Overview of Zellij's WebAssembly plugin system and built-in plugins.
+- [Plugin API](https://zellij.dev/documentation/plugin-api.md): Reference for building plugins, including events, commands, permissions, configuration, and rendering.
+- [Developing a Plugin](https://zellij.dev/documentation/plugin-development.md): Guide to setting up a plugin development environment, lifecycle, UI rendering, and compatibility.
+- [Session Resurrection](https://zellij.dev/documentation/session-resurrection.md): Preserve and restore sessions, including panes, layouts, and running commands.
+- [Inbox & Attention](https://zellij.dev/documentation/inbox.md): Track coding agents, long-running commands, and other panes that need your attention.
+
+## Documentation
+
+- [Documentation Index](https://zellij.dev/documentation/llms.txt): Scoped Markdown index of all Zellij documentation chapters.
+- [Full Documentation](https://zellij.dev/documentation/llms-full.txt): Complete documentation content in a single Markdown file.
+- [Documentation Website](https://zellij.dev/documentation/): Browse the rendered HTML documentation.
+- [Controlling Zellij through the CLI](https://zellij.dev/documentation/controlling-zellij-through-cli.md): Overview of controlling running Zellij sessions from the command line.
+- [CLI Actions](https://zellij.dev/documentation/cli-actions.md): Reference for the `zellij action` commands used to control panes, tabs, and sessions.
+- [Command Line Configuration Options](https://zellij.dev/documentation/command-line-options.md): Reference for configuration overrides passed on the command line.
+- [Web Client](https://zellij.dev/documentation/web-client.md): Share and use Zellij sessions in a browser, including authentication and multiplayer access.
+- [Nested Sessions](https://zellij.dev/documentation/nested-sessions.md): How to run Zellij inside Zellij and work with nested sessions.
+- [Shell Integration](https://zellij.dev/documentation/shell-integration.md): Shell integration for prompts, command status, and working directory tracking using OSC sequences.
+- [Compatibility](https://zellij.dev/documentation/compatibility.md): Terminal compatibility notes and known limitations.
+
+## Tutorials & Guides
+
+- [Tutorials](https://zellij.dev/tutorials/): Index of short video tutorials and walkthroughs.
+- [Screencasts & Tutorials](https://zellij.dev/screencasts/): Tutorial videos and guides covering Zellij features in action.
+- [Basic Functionality](https://zellij.dev/tutorials/basic-functionality/): Floating panes, command panes, and scrollback editing for everyday terminal work.
+- [Session Management](https://zellij.dev/tutorials/session-management/): Context switching, session resurrection, and the welcome screen.
+- [Using Layouts for Personal Automation](https://zellij.dev/tutorials/layouts/): Automate workspaces and workflows with Zellij layouts.
+- [Use Zellij as Your Terminal](https://zellij.dev/tutorials/zellij-terminal/): Set up Zellij as your main terminal with desktop integration.
+- [Using Zellij with Coding Agents](https://zellij.dev/tutorials/zellij-with-coding-agents/): Manage multiple coding agents across terminal sessions.
+- [Developing a Rust Plugin](https://zellij.dev/tutorials/developing-a-rust-plugin/): Build a non-trivial Zellij plugin in Rust from scaffolding to distribution.
+- [Dealing with Colliding Keybindings](https://zellij.dev/tutorials/colliding-keybindings/): Resolve keyboard shortcut conflicts with the unlock-first preset.
+
+## Site
+
+- [FAQ](https://zellij.dev/faq/): Common questions about Zellij, keyboard shortcuts, layouts, plugins, and terminal behavior.
+- [Features](https://zellij.dev/features/): Overview of Zellij's features, including floating panes, stacked panes, layouts, web client, and plugins.
+- [Zellij for Coding Agents](https://zellij.dev/agents/): Run coding agents side by side and answer them from a single inbox across sessions.
+- [About Zellij](https://zellij.dev/about/): Project background, philosophy, and where Zellij fits in your terminal workflow.
+- [Roadmap](https://zellij.dev/roadmap/): Planned and in-progress Zellij features and development direction.
+- [Zellij.online](https://zellij.dev/zellij-online/): Hosted, end-to-end encrypted session sharing from the Zellij maintainers.
+- [Support Zellij](https://zellij.dev/stickers/): Support open-source development and get Zellij stickers.
+
+## Project
+
+- [GitHub Repository](https://github.com/zellij-org/zellij): Source code, issues, and contribution guidelines for Zellij.
+- [Releases](https://github.com/zellij-org/zellij/releases): Latest Zellij releases and changelogs.
+- [Issue Tracker](https://github.com/zellij-org/zellij/issues): Report bugs and browse open issues.
+- [Sponsor Zellij](https://github.com/sponsors/imsnif): Support development of Zellij through GitHub Sponsors.

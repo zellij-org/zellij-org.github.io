@@ -5,12 +5,20 @@ function _exists {
     command -v "$1" >/dev/null
 }
 
-if $(_exists mdbook) && $(_exists hugo); then
-    mdbook build docs/ -d ../static/documentation
-    mdbook watch docs/ -d ../static/documentation &
-    MDBOOK_PID=$!
-    trap "kill $MDBOOK_PID 2>/dev/null" EXIT INT TERM
-    hugo server
+SCRIPT_PATH="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)/$(basename -- "${BASH_SOURCE[0]}")"
+REPO_ROOT="$(dirname -- "$SCRIPT_PATH")"
+cd "$REPO_ROOT"
+
+if $(_exists mdbook) && $(_exists mdbook-llms) && $(_exists mdbook-strip-frontmatter) && $(_exists hugo); then
+    bash "$REPO_ROOT/scripts/build-docs.sh" || exit 1
+    bash "$REPO_ROOT/scripts/build-docs.sh" --watch &
+    DOCS_PID=$!
+    trap "kill $DOCS_PID 2>/dev/null" EXIT INT TERM
+    hugo_args=()
+    if [[ -n "${HUGO_BIND:-}" ]]; then
+        hugo_args=(--bind "$HUGO_BIND")
+    fi
+    hugo server "${hugo_args[@]}"
     exit 0
 fi
 
@@ -21,12 +29,12 @@ CONTAINER_NAME="zellij-docs:latest"
 if $(_exists nix); then
     echo "Trying 'nix develop' to execute script"
 
-    nix develop --command "$0"
+    nix develop --command "$SCRIPT_PATH"
 
     if [[ $? -ne 0 ]] && $(_exists nix-shell); then
         echo "Using 'nix-shell' to execute script instead"
 
-        nix-shell --command "$0"
+        nix-shell --command "$SCRIPT_PATH"
     fi
 
 elif $(_exists podman); then
@@ -49,7 +57,7 @@ else
     echo "  - nix"
     echo "  - docker"
     echo "  - podman"
-    echo "  - mdbook AND hugo"
+    echo "  - mdbook, mdbook-llms (with mdbook-strip-frontmatter), AND hugo"
     echo ""
     echo "To compile and preview the docs locally."
     exit 1
