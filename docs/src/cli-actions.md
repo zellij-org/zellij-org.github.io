@@ -1,3 +1,7 @@
+---
+description: Reference for every action available through zellij action.
+---
+
 ## CLI Actions
 
 *A note about pane ids:* Since terminal panes and plugin panes can have overlapping IDs, they are differentiated by prefixing the pane type, eg. `terminal_1` is a different pane than `plugin_1`. The ID of terminal panes is the same one that can be discovered through the `ZELLIJ_PANE_ID` environment variable. When a `--pane-id` flag accepts a pane id, it can be specified as `terminal_1`, `plugin_2`, or just `3` (equivalent to `terminal_3`).

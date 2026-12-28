@@ -1,3 +1,7 @@
+---
+description: How to control Zellij sessions and panes from the command line.
+---
+
 # Controlling Zellij through the CLI
 
 Zellij can be controlled through the CLI. Whether inside or outside a zellij session, one can issue commands from the terminal to interact with any session running on the machine.

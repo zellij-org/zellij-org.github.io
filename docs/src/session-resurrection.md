@@ -1,3 +1,7 @@
+---
+description: How Zellij saves, lists, and resurrects exited sessions.
+---
+
 # Session Resurrection
 ![zellij-session-manager-resurrection](img/zellij-session-manager-resurrection.png)
 Zellij includes built-in session resurrection capabilities. This means that by default, each Zellij session is serialized and kept in the user's cache folder waiting to be recreated after an intentional quit or an unintentional crash.

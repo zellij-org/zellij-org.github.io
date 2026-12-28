@@ -1,3 +1,7 @@
+---
+description: How Zellij configuration files are located, structured, and loaded.
+---
+
 # Configuration
 
 Zellij uses [KDL](https://kdl.dev) as its configuration language.

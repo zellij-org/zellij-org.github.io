@@ -1,3 +1,7 @@
+---
+description: How to install Zellij on Linux, macOS, and Windows.
+---
+
 # Installation
 
 The easiest way to install Zellij is to run the launch script, which downloads the latest release and starts it:

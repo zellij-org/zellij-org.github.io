@@ -1,3 +1,7 @@
+---
+description: Reference for the zellij command-line subcommands and their options.
+---
+
 # Commands
 
 These commands can be invoked with `zellij [SUBCOMMAND]`.

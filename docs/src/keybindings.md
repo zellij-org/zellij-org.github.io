@@ -1,3 +1,7 @@
+---
+description: How to configure keybinding presets, modifiers, and keybinds.
+---
+
 # Configuring Keybindings
 
 Zellij comes with a default set of keybindings that try to fit as many different users and use cases while trying to maximize comfort for everyone.

@@ -1,3 +1,7 @@
+---
+description: How Zellij can run sessions in its own built-in terminal window.
+---
+
 # Zellij Terminal
 
 Zellij can run in its own window, without another terminal emulator. This is the Zellij terminal, started with `zellij terminal`.

@@ -1,3 +1,7 @@
+---
+description: How to write a layout file with panes, tabs, templates, and plugins.
+---
+
 # Creating a Layout
 
 Quickstart:

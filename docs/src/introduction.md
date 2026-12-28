@@ -1,3 +1,7 @@
+---
+description: Overview of the Zellij documentation and where to find each section.
+---
+
 # Introduction
 This is the documentation for the Zellij terminal workspace.
 

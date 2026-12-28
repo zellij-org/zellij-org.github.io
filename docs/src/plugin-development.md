@@ -1,3 +1,7 @@
+---
+description: Guide to developing Zellij plugins in Rust.
+---
+
 # Developing a Plugin
 
 This section talks about developing a Zellij plugin in Rust.
