@@ -7,6 +7,7 @@ on:
       - 'assets/**'
       - 'docs/**'
       - 'content/**'
+      - 'scripts/**'
       - 'svg/**'
       - 'layouts/**'
       - 'static/**'
@@ -25,8 +26,29 @@ jobs:
         with:
           mdbook-version: '0.5.4'
 
+      - name: Install mdbook-llms
+        run: |
+          set -euo pipefail
+          version="v0.4.1"
+          case "$(uname -m)" in
+            x86_64) target="x86_64-unknown-linux-gnu" ;;
+            aarch64|arm64) target="aarch64-unknown-linux-gnu" ;;
+            *) echo "Unsupported architecture: $(uname -m)" >&2; exit 1 ;;
+          esac
+          archive="mdbook-llms-${version}-${target}.tar.gz"
+          base_url="https://github.com/ttdonovan/mdbook-llms/releases/download/${version}"
+          tmp="$(mktemp -d)"
+          trap 'rm -rf "$tmp"' EXIT
+          curl -fsSL -o "$tmp/$archive" "$base_url/$archive"
+          curl -fsSL -o "$tmp/$archive.sha256" "$base_url/$archive.sha256"
+          (cd "$tmp" && sha256sum -c "$archive.sha256")
+          mkdir "$tmp/extract"
+          tar -xzf "$tmp/$archive" -C "$tmp/extract" --strip-components=1
+          sudo install -m 0755 "$tmp/extract/mdbook-llms" /usr/local/bin/mdbook-llms
+          sudo install -m 0755 "$tmp/extract/mdbook-strip-frontmatter" /usr/local/bin/mdbook-strip-frontmatter
+
       - name: Build mdBook
-        run: mdbook build docs/ -d ../static/documentation
+        run: ./scripts/build-docs.sh
 
       - name: Setup Hugo
         uses: peaceiris/actions-hugo@v3

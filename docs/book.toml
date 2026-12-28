@@ -1,5 +1,14 @@
 [book]
 authors = ["Brooks J Rady"]
+description = "The Zellij User Guide: documentation for the Zellij terminal workspace, including installation, configuration, layouts, CLI, plugins, and advanced workflows."
 language = "en"
 src = "src"
 title = "Zellij User Guide"
+
+[preprocessor.strip-frontmatter]
+
+[output.html]
+site-url = "/documentation/"
+
+[output.llms]
+site-url = "https://zellij.dev/documentation/"
