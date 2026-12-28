@@ -1,3 +1,7 @@
+---
+description: Answers to common questions about Zellij behavior and configuration.
+---
+
 # FAQ
 
 ## Zellij overrides certain key combinations that I use for other apps, what can I do?

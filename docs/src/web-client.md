@@ -1,3 +1,7 @@
+---
+description: How to share and access Zellij sessions from a web browser.
+---
+
 # Web Client
 Zellij can also work in the browser, allowing users to share existing sessions and start new ones. This is useful for easy and secure remote access, and can also allow users to forgo their terminal emulator entirely if they wish.
 

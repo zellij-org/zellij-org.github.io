@@ -1,3 +1,7 @@
+---
+description: How Zellij collects pane states and attention requests in the inbox.
+---
+
 # Inbox & Attention
 
 Zellij keeps track of what each pane needs: a program waiting for approval, a command that failed, a long build that finished. These are collected in the **inbox**, across every running session on the machine.

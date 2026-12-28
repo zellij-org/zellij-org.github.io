@@ -1,3 +1,7 @@
+---
+description: Introduction to the Zellij WebAssembly plugin system.
+---
+
 # Plugins
 
 Zellij offers a Webassembly / WASI plugin system, allowing plugin developers to develop plugins in many different languages.

@@ -1,3 +1,7 @@
+---
+description: Compatibility notes for terminals and terminal features supported by Zellij.
+---
+
 # Compatibility
 
 ## Issues

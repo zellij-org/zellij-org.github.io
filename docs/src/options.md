@@ -1,3 +1,7 @@
+---
+description: Reference for all root-level configuration options in config.kdl.
+---
+
 # Options
 
 Configuration options can be set directly at the root of the [configuration file](./configuration.md)

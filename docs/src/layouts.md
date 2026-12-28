@@ -1,3 +1,7 @@
+---
+description: How Zellij layouts define pane and tab arrangements.
+---
+
 # Layouts
 
 Layouts are text files that define an arrangement of Zellij panes and tabs.

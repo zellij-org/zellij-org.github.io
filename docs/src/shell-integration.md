@@ -1,3 +1,7 @@
+---
+description: How Zellij uses shell integration escape sequences to track prompts and command status.
+---
+
 # Shell Integration (OSC 133 and OSC 633)
 
 Since version `0.45.0`, Zellij understands the OSC 133 "semantic prompt" escape sequences. When the shell running in a pane emits them, Zellij knows where each prompt starts, where the command that was typed begins and ends, where its output begins and ends, and what exit status it had. It also understands the `OSC 633` sequences used by the VS Code shell integration, and the sequences shells use to report their working directory.

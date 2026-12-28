@@ -1,3 +1,7 @@
+---
+description: How Zellij sessions behave when nested inside another Zellij session.
+---
+
 # Nested Sessions
 
 Since version `0.45.0`, running Zellij inside a Zellij pane (for example after `ssh`-ing into a remote machine and starting Zellij there) is a first-class workflow.

@@ -1,3 +1,7 @@
+---
+description: Overview of the plugin API capabilities available to Zellij plugins.
+---
+
 # Plugin API
 
 **Please also see the Rust-specific documentation: [zellij-tile](https://docs.rs/zellij-tile/latest/zellij_tile/).**

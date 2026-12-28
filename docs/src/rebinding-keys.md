@@ -1,3 +1,7 @@
+---
+description: Ways to avoid keybinding conflicts and customize Zellij shortcuts.
+---
+
 # Rebinding Keys
 Zellij places great emphasis on being a keyboard-first application. As such, Zellij uses many different shortcuts in order to give users the power to control the application and do so in a way that would make sense to them - not forcing them to learn many obtuse keyboard shortcuts that make little sense and are difficult to remember.
 
